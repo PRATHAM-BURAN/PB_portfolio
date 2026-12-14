@@ -200,7 +200,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 <img
                   src={personalData.portraits.hero.src}
                   alt={personalData.portraits.hero.alt}
-                  fetchPriority="high"
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
                   decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                 />
