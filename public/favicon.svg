@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pratham Buran Monogram">
+  <rect width="64" height="64" rx="16" fill="#F5EFE6" />
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#B98585" stroke-width="2" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="Georgia, serif"
+    font-size="26"
+    font-weight="700"
+    fill="#302A2A"
+    letter-spacing="-1"
+  >PB</text>
+  <circle cx="50" cy="46" r="3" fill="#D8A7A7" />
+</svg>

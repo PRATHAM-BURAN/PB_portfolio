@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  --bg-primary: #F5EFE6;
+  --bg-surface: #FFFDF9;
+  --bg-secondary: #EDE3D9;
+  --accent-dusty: #D8A7A7;
+  --accent-muted: #B98585;
+  --accent-deep: #8C5E63;
+  --text-primary: #302A2A;
+  --text-muted: #6C605D;
+  --border-subtle: rgba(185, 133, 133, 0.28);
+  --nav-bg: rgba(245, 239, 230, 0.84);
+  --btn-primary-bg: #302A2A;
+  --btn-primary-text: #FFFDF9;
+  --selection-bg: rgba(216, 167, 167, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-primary: #1A1515;
+    --bg-surface: #241D1D;
+    --bg-secondary: #2F2626;
+    --accent-dusty: #D8A7A7;
+    --accent-muted: #B98585;
+    --accent-deep: #E2B3B3;
+    --text-primary: #F5EFE6;
+    --text-muted: #BEB0AC;
+    --border-subtle: rgba(216, 167, 167, 0.22);
+    --nav-bg: rgba(26, 21, 21, 0.85);
+    --btn-primary-bg: #D8A7A7;
+    --btn-primary-text: #1A1515;
+    --selection-bg: rgba(216, 167, 167, 0.3);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg-primary: #1A1515;
+  --bg-surface: #241D1D;
+  --bg-secondary: #2F2626;
+  --accent-dusty: #D8A7A7;
+  --accent-muted: #B98585;
+  --accent-deep: #E2B3B3;
+  --text-primary: #F5EFE6;
+  --text-muted: #BEB0AC;
+  --border-subtle: rgba(216, 167, 167, 0.22);
+  --nav-bg: rgba(26, 21, 21, 0.85);
+  --btn-primary-bg: #D8A7A7;
+  --btn-primary-text: #1A1515;
+  --selection-bg: rgba(216, 167, 167, 0.3);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--text-primary);
+  }
+
+  :where(a:any-link, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 3px;
+  }
+}
+
+/* Native <dialog> modal scrolling & backdrop rules */
+dialog.editorial-dialog {
+  margin: auto;
+  max-width: min(92vw, 48rem);
+  width: 100%;
+  max-height: 88dvh;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.5rem;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 0;
+  box-shadow: 0 30px 90px -20px rgba(26, 21, 21, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.editorial-dialog {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.28s,
+      overlay 0.28s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.editorial-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.editorial-dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
+
+  dialog.editorial-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.28s ease,
+      display 0.28s,
+      overlay 0.28s;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.editorial-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.editorial-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+dialog.editorial-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.editorial-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(26, 21, 21, 0.56);
+  backdrop-filter: blur(6px);
+}
+
+/* Visually hidden utility (accessible, focusable opt-out) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle editorial paper grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(150, 108, 112, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Form validation only after user interaction */
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b4434c;
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+}
+
+.field-error {
+  display: none;
+}
+
+/* Gentle floating animation only when motion is allowed */
+@keyframes editorial-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.float-gentle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: editorial-float 6s ease-in-out infinite;
+  }
+}
+
+/* Clean Resume Print Mode */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-resume,
+  .printable-resume * {
+    visibility: visible;
+  }
+  .printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #1f1a1a !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
